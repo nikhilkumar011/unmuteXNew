@@ -1,6 +1,7 @@
-import { Fragment, useRef } from "react";
+import { Fragment, useCallback, useRef, useState } from "react";
 import {
   motion,
+  AnimatePresence,
   useTransform,
   useMotionValue,
   useSpring,
@@ -11,6 +12,7 @@ import { ArrowRight, Mic, MessagesSquare, Swords, Zap, BriefcaseBusiness, Play }
 import { EASE, joinProps } from "./ui.jsx";
 import { handleAnchorClick } from "../lib/smooth.js";
 import { useMediaQuery } from "../lib/useMediaQuery.js";
+import DemoVideo from "./DemoVideo.jsx";
 
 const LINES = [
   [{ w: "Unmute" }, { w: "the" }],
@@ -66,6 +68,8 @@ const CHIPS = [
 
 export default function Hero() {
   const ref = useRef(null);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const closeDemo = useCallback(() => setDemoOpen(false), []);
   const reduce = useReducedMotion();
   const desktop = useMediaQuery("(min-width: 960px)");
   const scrollYProgress = useProgress({ target: ref, offset: ["start start", "end start"] });
@@ -143,9 +147,12 @@ export default function Hero() {
             <a className="btn btn-primary btn-lg" {...joinProps()}>
               Join the community <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a href="/book/" className="btn btn-ghost btn-lg">
-              Book a free call
-            </a>
+            <button type="button" className="btn btn-ghost btn-lg demo-btn" onClick={() => setDemoOpen(true)}>
+              <span className="demo-btn-ic" aria-hidden="true">
+                <Play size={13} fill="currentColor" />
+              </span>
+              Watch demo video
+            </button>
           </motion.div>
 
           <motion.a
@@ -235,6 +242,8 @@ export default function Hero() {
         <span className="mouse"><i /></span>
         Scroll to explore
       </motion.div>
+
+      <AnimatePresence>{demoOpen && <DemoVideo onClose={closeDemo} />}</AnimatePresence>
     </section>
   );
 }
