@@ -13,7 +13,7 @@ function ActivityCard({ a, i, progress, count }) {
   return (
     <motion.article className="act-card" style={{ rotate }}>
       <div className="act-media">
-        <motion.img src={a.image} alt="" loading="lazy" style={{ x: imgX, scale: 1.2 }} />
+        <motion.img src={a.image} alt="" loading="lazy" style={{ x: imgX, scale: 1.2, objectPosition: a.pos }} />
         <span className="act-index">0{i + 1}</span>
       </div>
       <div className="act-body">

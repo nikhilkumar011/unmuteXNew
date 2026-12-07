@@ -187,7 +187,7 @@ export default function Hero() {
           <motion.div className="hv hv-a" style={{ y: yA }}>
             <motion.div style={{ x: pxA, y: pyA }}>
               <motion.figure className="photo" {...enter(1)}>
-                <img src="/images/speaker-woman.jpg" alt="" />
+                <img src="/images/moments/cafe-hero-800.jpg" alt="" style={{ objectPosition: "50% 30%" }} />
               </motion.figure>
             </motion.div>
           </motion.div>
@@ -195,7 +195,7 @@ export default function Hero() {
           <motion.div className="hv hv-b" style={{ y: yB }}>
             <motion.div style={{ x: pxB, y: pyB }}>
               <motion.figure className="photo" {...enter(2)}>
-                <img src="/images/speaking-man.jpg" alt="" />
+                <img src="/images/moments/speaker-mic-800.jpg" alt="" style={{ objectPosition: "55% 30%" }} />
                 <span className="live-tag">
                   <span className="rec" /> Speaking now
                 </span>
@@ -206,7 +206,7 @@ export default function Hero() {
           <motion.div className="hv hv-c" style={{ y: yC }}>
             <motion.div style={{ x: pxC, y: pyC }}>
               <motion.figure className="photo photo-call" {...enter(3)}>
-                <img src="/images/video-call.jpg" alt="" />
+                <img src="/images/moments/one-to-one-800.jpg" alt="" style={{ objectPosition: "50% 45%" }} />
               </motion.figure>
             </motion.div>
           </motion.div>

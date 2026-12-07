@@ -33,14 +33,21 @@ function ScrollStatement() {
   );
 }
 
-function ParallaxImage({ src, alt, speed = 80, className = "" }) {
+function ParallaxImage({ src, srcSet, alt, pos, speed = 80, className = "" }) {
   const ref = useRef(null);
   const scrollYProgress = useProgress({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-speed, speed]);
   const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(18% 10% 18% 10% round 28px)", "inset(0% 0% 0% 0% round 28px)"]);
   return (
     <motion.figure ref={ref} className={`pimg ${className}`} style={{ clipPath: clip }}>
-      <motion.img src={src} alt={alt} style={{ y, scale: 1.25 }} loading="lazy" />
+      <motion.img
+        src={src}
+        srcSet={srcSet}
+        sizes="(min-width: 760px) 50vw, 100vw"
+        alt={alt}
+        style={{ y, scale: 1.25, objectPosition: pos }}
+        loading="lazy"
+      />
     </motion.figure>
   );
 }
@@ -80,7 +87,13 @@ export default function About() {
 
         <div className="about-grid">
           <div className="about-col">
-            <ParallaxImage src="/images/group-discussion.jpg" alt="Members in a group discussion at Unmutex" speed={60} />
+            <ParallaxImage
+              src="/images/moments/cafe-2-1600.jpg"
+              srcSet="/images/moments/cafe-2-800.jpg 800w, /images/moments/cafe-2-1600.jpg 1600w"
+              alt="Two members in conversation at a café table with their laptops"
+              pos="55% 35%"
+              speed={60}
+            />
             <Reveal className="about-card">
               <span className="about-ic"><Users size={22} /></span>
               <h3>Who we are</h3>
@@ -101,7 +114,13 @@ export default function About() {
                 frameworks and mentorship so you improve every single week.
               </p>
             </Reveal>
-            <ParallaxImage src="/images/presenter.jpg" alt="An Unmutex member presenting to a room" speed={90} />
+            <ParallaxImage
+              src="/images/moments/zoom-session-1600.jpg"
+              srcSet="/images/moments/zoom-session-800.jpg 800w, /images/moments/zoom-session-1600.jpg 1600w"
+              alt="Members on an online Unmutex session on Zoom, giving a thumbs up"
+              pos="50% 45%"
+              speed={90}
+            />
           </div>
         </div>
 
