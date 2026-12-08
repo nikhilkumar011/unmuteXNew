@@ -11,7 +11,8 @@ export const CONTACT = {
 };
 
 export const SITE = {
-  joinLink: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  joinLink: "https://lnkd.in/dDuKQsS3",
+  whatsappChatLink: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "Hi I'm ready to send my 30-second introduction video and join *UnmuteX*."
   )}`,
 };

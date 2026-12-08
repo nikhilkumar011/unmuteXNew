@@ -133,7 +133,7 @@ export default function Nav() {
       <div className="nav-inner container">
         <a href={IS_HOME ? "#top" : "/"} className="brand" onClick={onLink} aria-label="Unmutex home">
           <img src="/images/logo.png" alt="" width="34" height="38" />
-          <span>Unmutex</span>
+          <span>UnmuteX</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
@@ -151,7 +151,7 @@ export default function Nav() {
             Book a call
           </a>
           <a className="btn btn-primary btn-sm" {...joinProps(onLink)}>
-            Join <ArrowUpRight size={16} aria-hidden="true" />
+            Join Now <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <button
             className="nav-toggle"

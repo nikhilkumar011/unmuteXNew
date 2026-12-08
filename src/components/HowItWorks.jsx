@@ -8,7 +8,7 @@ import {
 } from "motion/react";
 import { useProgress } from "../lib/useProgress.js";
 import { Link2, Video, Award, Rocket, ArrowRight, Check, MousePointer2, Flag } from "lucide-react";
-import { STEPS } from "../data.js";
+import { STEPS, SITE } from "../data.js";
 import { EASE, Eyebrow, joinProps } from "./ui.jsx";
 
 const START = [0.0, 0.24, 0.48, 0.72];
@@ -302,7 +302,7 @@ export default function HowItWorks() {
                       </a>
                     )}
                     {active === 3 && (
-                      <a className="btn btn-primary" {...joinProps()}>
+                      <a className="btn btn-primary" href={SITE.whatsappChatLink} target="_blank" rel="noopener noreferrer">
                         Start your journey <ArrowRight size={16} aria-hidden="true" />
                       </a>
                     )}

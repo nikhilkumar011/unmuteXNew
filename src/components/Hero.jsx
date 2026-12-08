@@ -145,7 +145,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.85, ease: EASE }}
           >
             <a className="btn btn-primary btn-lg" {...joinProps()}>
-              Join the community <ArrowRight size={18} aria-hidden="true" />
+              Join Now <ArrowRight size={18} aria-hidden="true" />
             </a>
             <button type="button" className="btn btn-ghost btn-lg demo-btn" onClick={() => setDemoOpen(true)}>
               <span className="demo-btn-ic" aria-hidden="true">
