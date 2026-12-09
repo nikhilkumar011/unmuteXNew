@@ -43,7 +43,7 @@ export default function Verify() {
   const name = nameFromPath();
 
   useEffect(() => {
-    document.title = `Verify ${name || "certificate"} — Unmutex`;
+    document.title = `Verify ${name || "certificate"} | UnmuteX`;
     if (!name) {
       setState({ status: "notfound" });
       return;
